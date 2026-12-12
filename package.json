@@ -29,7 +29,10 @@
     "dev": "vite",
     "dev:all": "concurrently -n server,client -c blue,green \"yarn:server\" \"yarn:dev\"",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:up": "docker compose up -d mongodb",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f mongodb"
   },
   "main": "index.ts",
   "repository": "https://github.com/anhtudo97/news-feed-reactjs-app-mongodb.git",

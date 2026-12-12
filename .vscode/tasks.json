@@ -1,0 +1,41 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "check-docker",
+			"type": "shell",
+			"command": "docker --version && docker compose version",
+			"isBackground": false
+		},
+		{
+			"label": "docker-db-up",
+			"type": "shell",
+			"command": "yarn db:up",
+			"isBackground": false
+		},
+		{
+			"label": "ping-mongo",
+			"type": "shell",
+			"command": "sleep 3 && docker exec newsfeed-mongodb mongo --quiet --eval 'db.runCommand({ ping: 1 })'",
+			"isBackground": false
+		},
+		{
+			"label": "test-backend-with-docker-mongo",
+			"type": "shell",
+			"command": "yarn run server",
+			"isBackground": true
+		},
+		{
+			"label": "test-post-docker-mongo",
+			"type": "shell",
+			"command": "curl -s -X POST http://localhost:4000/status -H 'Content-Type: application/json' --data-raw '{\"author\":\"DockerTest\",\"title\":\"Hi\",\"content\":\"From docker mongo\"}'",
+			"isBackground": false
+		},
+		{
+			"label": "remove-old-readme",
+			"type": "shell",
+			"command": "rm -f README.md",
+			"isBackground": false
+		}
+	]
+}
