@@ -13,12 +13,19 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@types/lodash": "^4.17.13",
     "@types/node": "^22.10.5",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^10.1.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "tsx": "^4.23.15",
     "typescript": "^5.7.3",
     "vite": "^6.4.6"
@@ -32,7 +39,18 @@
     "preview": "vite preview",
     "db:up": "docker compose up -d mongodb",
     "db:down": "docker compose down",
-    "db:logs": "docker compose logs -f mongodb"
+    "db:logs": "docker compose logs -f mongodb",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix",
+    "lint:typecheck": "oxlint --type-aware --type-check",
+    "commitlint": "commitlint --edit",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*": "oxfmt --no-error-on-unmatched-pattern",
+    "*.{js,jsx,ts,tsx,mjs,cjs}": "oxlint --type-aware --fix"
   },
   "main": "index.ts",
   "repository": "https://github.com/anhtudo97/news-feed-reactjs-app-mongodb.git",
